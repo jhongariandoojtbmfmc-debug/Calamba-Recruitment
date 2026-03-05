@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Calamba Carabaos</title>
+    <style>
+        /* Base Styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #121212; /* Dark background katulad ng nasa picture */
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            padding: 50px 5%;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* Event Card Style */
+        .event-card {
+            background: #1a1a1a;
+            width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            border-color: #f47920; /* Orange highlight on hover */
+        }
+
+        /* Image Placeholder (Katulad ng posters sa image) */
+        .event-image {
+            width: 100%;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #2c52a1; /* Fallback blue */
+        }
+
+        /* Overlay text sa loob ng image */
+        .event-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .event-date {
+            color: #f47920;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        .event-title {
+            font-size: 1.4em;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        .event-location {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        .back-home {
+            margin-top: 50px;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #f47920;
+            padding: 10px 25px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: #f47920;
+        }
+        /* Table Styles para sa Players List */
+.players-container {
+    background-color: #1a1a1a;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+.players-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: left;
+}
+
+.players-table thead {
+    border-bottom: 2px solid #333;
+}
+
+.players-table th {
+    padding: 15px;
+    color: #f47920; /* Orange Headers */
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.players-table tr {
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.3s;
+}
+
+.players-table tr:hover {
+    background-color: #252525;
+}
+
+.players-table td {
+    padding: 20px 15px;
+}
+
+/* Player Name Styling */
+.p-name {
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+    color: #ffffff;
+}
+
+.p-details {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.school-tag {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.unsigned {
+    color: #666;
+    font-style: italic;
+}
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    <h1>2026 Events</h1>
+    <div class="events-grid">
+        <div class="event-card" onclick="togglePlayers('U25 INTERTOWN', ' Laguna')">
+            <div class="event-image" style="background-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8)), url('https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-6/540479025_705533375832512_808927628243055811_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFyCqnBiJ3XM4wmrTnnTzMxt3FJ0bjTWQe3cUnRuNNZB7PAcLjJbcs7t0NF1cOJfOzJ5KyHrIUuQhRowbeKf3FM&_nc_ohc=JNoT9AmFqGwQ7kNvwHV6yDk&_nc_oc=Adk_-TsS4J3n_RZ5AONsnpO-HvOUPmIVC3qRsM_4S8latdIxcygqEpeC86hzlcVHMlxhKaani9wfxec5FfSwUCsT&_nc_zt=23&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=452EBIohwPoQmxrCZDtVWw&_nc_ss=8&oh=00_Afw7c7IvYZLyNwBN1PSUxg5NxiqBEUQrudNA9XKrLGQVmQ&oe=69ADECBA');">
+                <div class="event-overlay">
+                    <p class="event-date">Jan 28</p>
+                    <h3 class="event-title">U25 INTERTOWN</h3>
+                    <p class="event-location">San Pablo, Laguna</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card" onclick="togglePlayers('U17 INTERTOWN', ' Laguna')">
+            <div class="event-image" style="background-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8)), url('https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-6/540479025_705533375832512_808927628243055811_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFyCqnBiJ3XM4wmrTnnTzMxt3FJ0bjTWQe3cUnRuNNZB7PAcLjJbcs7t0NF1cOJfOzJ5KyHrIUuQhRowbeKf3FM&_nc_ohc=JNoT9AmFqGwQ7kNvwHV6yDk&_nc_oc=Adk_-TsS4J3n_RZ5AONsnpO-HvOUPmIVC3qRsM_4S8latdIxcygqEpeC86hzlcVHMlxhKaani9wfxec5FfSwUCsT&_nc_zt=23&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=452EBIohwPoQmxrCZDtVWw&_nc_ss=8&oh=00_Afw7c7IvYZLyNwBN1PSUxg5NxiqBEUQrudNA9XKrLGQVmQ&oe=69ADECBA');">
+                <div class="event-overlay">
+                    <p class="event-date">Jan 28</p>
+                    <h3 class="event-title">U17 INTERTOWN</h3>
+                    <p class="event-location">San Pablo, Laguna</p>
+                </div>
+            </div>
+        </div>
+        <div class="event-card" onclick="togglePlayers('NBTC', ' Laguna')">
+            <div class="event-image" style="background-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8)), url('https://scontent.fmnl16-1.fna.fbcdn.net/v/t39.30808-6/395123565_722137516621127_6165537096650397605_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeGkC_gPDlemW_z94BeyTx7m7Ox98cxl9RHs7H3xzGX1EUq1l9Cm5egbg-vDIssQpIgZo-ZkdTdM0Isu2MMzHkwN&_nc_ohc=C8A-TNR1IGMQ7kNvwHD9SIr&_nc_oc=Adm1j28uxn2E-KhorwIwlOfwJQr60Ie8wlzvfCOl3xyrgdozZp7K_-kNMO2HM6jUozI&_nc_zt=23&_nc_ht=scontent.fmnl16-1.fna&_nc_gid=X4md7f240J__1s77A7LYmw&_nc_ss=8&oh=00_Afy7miJha_e-hoHi0lMM0zoT7Svfsoe8p2DpRa9zQ8fH9g&oe=69AEFD69');">
+                <div class="event-overlay">
+                    <p class="event-date">Dec 28</p>
+                    <h3 class="event-title">NBTC</h3>
+                    <p class="event-location">Calamba, Laguna</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="playerListSection" class="players-container" style="display: none; margin-top: 50px;">
+    <h2 id="selectedEventTitle" style="color: #f47920; text-transform: uppercase;">PLAYERS</h2>
+    <p id="eventSubtitle" style="color: #888; margin-bottom: 20px;"></p>
+    
+    <table class="players-table">
+        <thead>
+            <tr>
+                <th>NAME</th>
+                <th>HOMETOWN</th>
+                <th>SCHOOL / STATUS</th>
+            </tr>
+        </thead>
+        <tbody id="playerTableBody">
+            </tbody>
+    </table>
+</div>
+        </div>
+
+        <a href="recuitment.html" class="back-home">Bumalik sa Main Page</a>
+        
+        <script>
+       // Sample Data ng mga Players base sa Event
+const eventPlayers = {
+    'U25 INTERTOWN': [
+        { name: 'JHON GARIANDO ', details: '#52| Power Forward | 6\'2"', home: 'Majada Labas, Calamba City', school: 'SVCC' },
+        { name: 'ROKER DADANG ', details: '#2 | Point Guard | 5\'6"', home: 'Looc, Calamba City', school: 'CDC' },
+        { name: 'HEAVEN MAGTIBAY  ', details: '#27 | Point Guard | 5\'7"', home: 'Looc, Calamba City', school: 'SVCC' },
+        { name: 'JAVIE GALICIA   ', details: '#4 | Small Forward | 5\'10"', home: 'Dos, Calamba City', school: 'FAITH' },
+        { name: 'RODGE INOC ', details: ' #24 |  Power Forward | 6\'2"', home: 'Cinco, Calamba City', school: 'STI' },
+        { name: 'JR ARRIOLA  ', details: '#25  | Point Guard | 5\'8"', home: 'Looc, Calamba City', school: '-' },
+        { name: 'SHEAN VENTURA   ', details: '#88  | Point Guard | 5\'7"', home: 'Parian, Calamba City', school: 'SBIS' },
+        { name: 'KALEN BAYANI   ', details: '#17  | Shooting Guard | 5\'6"', home: 'Paloalto, Calamba City', school: '-' },
+        { name: 'PAUL TIVAR  ', details: '#11 | Center | 6\'2"', home: 'Looc, Calamba City', school: 'UB' },
+        { name: 'RODOLFO ALOTA    ', details: '#46 | Center | 6\'4"', home: 'Parian, Calamba City', school: '-' },
+        { name: 'AUDY BALAG  ', details: '#10  | Point Guard | 5\'7"', home: 'Looc, Calamba City', school: 'SBIS' },
+        { name: 'ONEAL LARGUEZA    ', details: '#29 | Shooting Guard | 5\'8"', home: 'Looc, Calamba City', school: 'LPU' },
+        { name: 'BRYLLE DIAZ  ', details: '#8  | Small Forward | 5\'9"', home: 'Halang, Calamba City', school: 'CDC' },
+        { name: 'BON NAZ  ', details: '#23  | Small Forward | 5\'10"', home: 'Sampiruan, Calamba City', school: '-' },
+        { name: 'DUNZYNT CRUZ   ', details: '#7   | Power Forward | 6\'0"', home: 'Looc, Calamba City', school: '-' },
+        { name: 'PAUL NAVASERO    ', details: '#6  | Point Guard | 5\'6"', home: 'Pansol, Calamba City', school: '-' },
+        { name: 'JHON PUGOY    ', details: '#28  | Shooting Guard | 5\'10"', home: 'Mapagong, Calamba City', school: 'MIS' },
+        { name: 'LANDER GUEVARRA  ', details: '#14   | Small Forward | 5\'10"', home: 'Parian, Calamba City', school: '-' },
+        { name: 'ANDREI MIRABEL   ', details: '#21   | Power Forward | 6\'1"', home: 'Barandal, Calamba City', school: 'SPC' },
+        { name: 'NATHANIEL SOLASCO    ', details: '#30  | Center | 6\'20', home: 'Canlubang, Calamba City', school: 'SPC' }
+    ],
+    'U17 INTERTOWN': [
+        { name: 'VINCE NAVASERO  ', details: '#28 | Point Guard | 5\'6"', home: 'Pansol, Calamba City', school: 'LBCB' },
+        { name: 'ANDREI LEGASPI ', details: '#91 | Point Guard | 5\'6"', home: 'Bubuyan, Calamba City', school: 'LPU' },
+        { name: 'CEDRIC ISIDRO  ', details: '#15 | Small Forward | 5\'10"', home: 'Paloalto, Calamba City', school: 'PAIS' },
+        { name: 'JD ALINSUNURIN', details: ' #6 |  Center | 5\'11"', home: 'Looc, Calamba City', school: 'SJC' },
+        { name: 'RJ BARAYUGA  ', details: '#19  | Center | 6\'0"', home: 'Paloalto,Calamba City', school: 'PAIS' },
+        { name: 'JUSTINE LIMBARO  ', details: '#16  | Point Guard | 5\'6"', home: 'Bubuyan, Calamba City', school: 'SBIS' },
+        { name: 'ZETH LEGASPI  ', details: '#33  | Shooting Guard | 5\'6"', home: 'Bubuyan, Calamba City', school: 'SBIS' },
+        { name: 'NIÑO DUMAPI ', details: '#11 | Small Forward | 5\'10"', home: 'Looc, Calamba City', school: 'SBIS' },
+        { name: 'BODJIE YABUT   ', details: '#25 | Power Forward | 5\'10"', home: 'Looc, Calamba City', school: 'CCC' },
+        { name: 'JOSHUA LUCENTE  ', details: '#14  | Small Forward | 5\'10"', home: 'Parian, Calamba City', school: 'PAIS' },
+        { name: 'SEAN DASALLA   ', details: '#10 | Small Forward | 5\'10"', home: 'Looc, Calamba City', school: 'NU' },
+        { name: 'HENDRIX PANGANIBAN ', details: '#8  | Center | 5\'9"', home: 'Bubuyan, Calamba City', school: 'SBIS' },
+        { name: 'JUSTINE TALAVERA ', details: '#1   | Small Forward | 5\'8"', home: 'Parian, Calamba City', school: 'CCC' },
+        { name: 'RICHMOND MOUSA  ', details: '#29   | Small Forward | 5\'10"', home: 'Parian, Calamba City', school: 'SBIS' },
+        { name: 'JAMIL JOSH RAMILO   ', details: '#26  | Power Forward | 5\'10"', home: 'Siranglupa, Calamba City', school: 'SBIS' },
+        { name: 'KEITH JAMES TOWER   ', details: '#51  | Power Forward | 5\'10"', home: 'Parian, Calamba City', school: 'SBIS' },
+        { name: 'MARK LAZANAS   ', details: '#7  | Small Forward | 5\'10"', home: 'Parian, Calamba City', school: 'PAIS' },
+        { name: 'MAX NATIVIDAD   ', details: '#17  | Power Forward | 5\'10"', home: 'Parian, Calamba City', school: 'PAIS' },
+        { name: 'LAWRENCE EUSEBIO   ', details: '#5  | Small Forward | 5\'10"', home: 'Parian, Calamba City', school: 'PAIS' }
+        
+
+    ],
+     'NBTC': [
+         { name: 'JHON GARIANDO ', details: '#52| Power Forward | 6\'2"', home: 'Majada Labas, Calamba City', school: 'SVCC' },
+        { name: 'ROKER DADANG ', details: '#2 | Point Guard | 5\'6"', home: 'Looc, Calamba City', school: 'CDC' }
+    ],
+};
+
+function togglePlayers(eventName, location) {
+    const section = document.getElementById('playerListSection');
+    const tableBody = document.getElementById('playerTableBody');
+    const title = document.getElementById('selectedEventTitle');
+    const subtitle = document.getElementById('eventSubtitle');
+
+    // 1. I-update ang mga text
+    title.innerText = `PLAYERS: ${eventName}`;
+    subtitle.innerText = `Location: ${location} | ${eventPlayers[eventName].length} Players`;
+
+    // 2. Linisin ang table bago lagyan ng bago
+    tableBody.innerHTML = '';
+
+    // 3. I-loop ang mga players ng napiling event
+    eventPlayers[eventName].forEach(player => {
+        const row = `
+            <tr>
+                <td>
+                    <span class="p-name">${player.name}</span>
+                    <span class="p-details">${player.details}</span>
+                </td>
+                <td>${player.home}</td>
+                <td class="school-tag" style="color: ${player.school === 'UNSIGNED' ? '#666' : '#2c52a1'}">
+                    ${player.school}
+                </td>
+            </tr>
+        `;
+        tableBody.innerHTML += row;
+    });
+
+    // 4. Ipakita ang section at mag-scroll pababa
+    section.style.display = 'block';
+    section.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CALAMBA CARABAOS Recruitment</title>
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    
+    <style type="text/css">
+        /* Global Styles */
+        
+    /* Kulay kapag napili ang gender */
+    .gender-opt.active {
+        background-color:#121212 !important; /* Orange */
+        color: white !important;
+        font-weight: bold;
+        border: 2px solid white;
+    }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #ffffff;
+            color: #333;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles Update */
+.logo-box { 
+    display: flex; 
+    align-items: center; 
+    gap: 1px; /* Distansya sa pagitan ng logo at text */
+}
+
+.logo-img {
+    height: 45px; /* Adjust base sa gusto mong laki */
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text b { 
+    display: block; 
+    font-size: 18px; /* Ginawang mas maliit para bumagay sa logo */
+    line-height: 1; 
+    color: #1a1a1a; 
+}
+
+        #header-menu { display: flex; gap: 20px; align-items: center; }
+        .menu-item a { color: #333; text-decoration: none; font-weight: bold; font-size: 14px; }
+        
+        .special-button {
+            background-color: #121212; /* Orange */
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Slideshow Section */
+        .slideshow-container { position: relative; height: 500px; background: #000; overflow: hidden; }
+        .slides { display: none; width: 100%; height: 100%; }
+        .images { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+        .text-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; color: white; width: 80%;
+        }
+        .text { font-size: 4em; font-weight: 900; text-transform: uppercase; }
+
+        /* --- MODAL STYLES (ATHLETE PORTAL) --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.8);
+            overflow-y: auto; padding: 20px 0;
+        }
+
+        .modal-content {
+            background-color: #121212; /* Blue background from image */
+            margin: auto; width: 90%; max-width: 850px;
+            border-radius: 10px; position: relative; color: white;
+            padding-bottom: 40px; box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+         position: absolute;
+         right: 20px;
+         top: 15px;
+         color: white;
+         font-size: 30px;
+         font-weight: bold;
+         cursor: pointer;
+         z-index: 1001; /* Dagdagan ito */
+        }
+
+        .portal-header {
+            text-align: center; padding: 40px 20px; position: relative; overflow: hidden;
+        }
+        .portal-header h2 { text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+
+        /* Orange Stripes effect */
+        .stripe { position: absolute; width: 150px; height: 30px; background: #f47920; transform: rotate(-45deg); }
+        .s1 { top: -10px; right: -50px; }
+        .s2 { bottom: -10px; left: -50px; }
+
+        /* Form Grid */
+        .application-form {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 20px; padding: 0 50px;
+        }
+        .full-row { grid-column: span 2; }
+        
+        .field-group { display: flex; flex-direction: column; }
+        .field-group label { font-size: 11px; text-transform: uppercase; margin-bottom: 5px; opacity: 0.9; }
+        
+        .field-group input, .field-group select, .field-group textarea {
+            padding: 12px; border-radius: 5px; border: none; font-size: 14px;
+        }
+
+        /* Gender Buttons */
+        .gender-container { display: flex; gap: 10px; }
+        .gender-opt { 
+            background: white; color: #333; flex: 1; text-align: center; 
+            padding: 10px; border-radius: 5px; cursor: pointer; font-size: 13px;
+        }
+
+        /* Video Upload Box */
+        .video-box {
+            background: #121212; border-radius: 8px; display: flex; 
+            margin-top: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .video-info { padding: 25px; flex: 1; }
+        .video-img { 
+            flex: 1; background: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=400') center/cover;
+            min-height: 150px;
+        }
+
+        .upload-btn {
+            background: #f47920; color: white; border: none; padding: 10px 20px;
+            border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+
+        .submit-portal {
+            background: white; color: #121212; border: none;
+            padding: 15px 40px; border-radius: 5px; font-weight: bold;
+            margin: 30px auto 0; display: block; cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        footer { background: #1a1a1a; color: white; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+<div class="logo-box">
+    <img src="https://i.pinimg.com/736x/dc/2b/4c/dc2b4c8a0192eeebcf293c8aecbbd722.jpg" alt="Carabaos Logo" class="logo-img">
+    
+    <div class="logo-text">
+        <b>CARABAOS</b>
+        <span>CALAMBA RECRUITMENT</span>
+    </div>
+</div>
+
+        <div id="header-menu">
+            <div class="menu-item"><a href="#"  onclick="openAboutModal()">ABOUT</a></div>
+            <div class="menu-item"><a href="events.html">LEAGUE</a></div>
+            <div class="menu-item"><a href="#" class="special-button" onclick="openModal()">APPLY NOW</a></div>
+        </div>
+    </div>
+
+    <div class="slideshow-container">
+        <div class="slides fade" style="display:block;">
+            <img class="images" src="https://scontent.fmnl16-1.fna.fbcdn.net/v/t39.30808-6/534558651_1432403674650662_3879995364646688165_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeH27obNECEuwtw-jjqO63e331cAApMIZYzfVwACkwhljKiImp__2aME5OcYImqseHQPrR0hDkJf4Dp4noJOeOu1&_nc_ohc=TCyhw6YH5WcQ7kNvwH46j4A&_nc_oc=AdmgVJGng8HFN_uTFHKzzwVpsejGgQvaqO0E0OPfj1oUVbAMRVa37guRGiSEha50r4U&_nc_zt=23&_nc_ht=scontent.fmnl16-1.fna&_nc_gid=hvN4NsTByxQeQWmARsJLbQ&oh=00_AfsCKukphZMkmW-NyBOn_tuUpQJaigDojLiQqOidc0VzeA&oe=69A593CF">
+            <div class="text-container">
+                
+                <div class="text">CALAMBA CARABAOS
+                    RECRUITMENT
+                </div>
+                <p>COME AND JOIN TO OUR TEAM.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+    <div class="modal-content" >
+        <span class="close-btn" onclick="closeAboutModal()">&times;</span>
+        
+        <div class="portal-header">
+            <div class="stripe s1"></div>
+            <div class="stripe s2"></div>
+            <h1 style="color: white;">HISTORY OF CALAMBA CARABAOS</h1>
+        </div>
+
+        <div style="padding: 0 40px 40px 40px; line-height: 1.6; font-size: 15px; color: #ddd; text-align: justify;">
+            <p>
+                The <strong> Calamba Carabaos</strong>, one of the most popular basketball teams in Calamba City, Laguna was established in 2014 by its team owner and head coach,
+                 Engr. Joven Diaz. It started as a small basketball club giving free basketball clinics to young kids in barrio Looc as part of Coach Joven’s social commitment.
+            </p>
+            <p>
+                
+               
+                 Over the years it grew bigger as it attracted more and more aspirants from different places in Calamba wanting to be trained and become part of the Carabaos. 
+                 The team has earned its reputation not only for competing from different higher leagues such as Inter-Towns, Regionals, and Nationals, but also for turning ordinary kids into disciplined, dignified, and driven individuals— playing the game of basketball and life with passion, purpose, and pride.
+            </p>
+            <p style="border-left: 4px solid #f47920; padding-left: 15px; font-style: italic;">
+                "Our mission is to provide a platform where passion meets opportunity, ensuring that 
+                every athlete who wears the Carabao jersey plays with Purpose and Pride."
+            </p>
+        </div>
+    </div>
+</div>
+
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <div class="portal-header">
+                <div class="stripe s1"></div>
+                <div class="stripe s2"></div>
+                <h2>Athlete Application Portal</h2>
+            </div>
+
+           <form class="application-form" id="mainForm" action="https://formspree.io/f/meelngbo" method="POST" enctype="multipart/form-data">
+
+           <div class="field-group full-row">
+        <label>Email Address</label>
+        <input type="text" name="Email Address" placeholder="Email Address"  required>
+    </div>
+            
+    <div class="field-group">
+        <label>Full Name</label>
+        <input type="text" name="Full Name" placeholder="Fullname" required>
+    </div>
+    <div class="field-group">
+        
+         <label>Age</label>
+        <input type="text" name="Age" placeholder="Age" required>
+    </div>
+
+    <div class="field-group">
+        <label>Height (ft/in)</label>
+        <input type="text"  name="Height" placeholder="Height (ft/in)" required>
+    </div>
+    <div class="field-group">
+        <label>Weight (lbs)</label>
+        <input type="text" name="Weight" placeholder="Weight" required>
+    </div>
+
+    <div class="field-group">
+        <label>Wingspan (inches)</label>
+        <input type="text" name="Wingspan (inches)" placeholder="Wingspan" required>
+    </div>
+    <div class="field-group">
+        <label>Primary Position</label>
+         <input type="text" name="Primary position" placeholder="Position" required>
+    </div>
+
+    <div class="field-group">
+    <label>Gender</label>
+    <div class="gender-container">
+        <div class="gender-opt" onclick="selectGender(this, 'Male')">Male</div>
+        <div class="gender-opt" onclick="selectGender(this, 'Female')">Female</div>
+    </div>
+    <input type="hidden" name="gender" id="selected-gender" value="gender"required>
+</div>
+    <div class="field-group">
+        <label>Date of Birth</label>
+        <input type="date"name="Date of Birth" placeholder="Date of Birth" required>
+    </div>
+
+    <div class="field-group full-row">
+        <label>Educational Institution / School</label>
+        <input type="text" name="Educational Institution" placeholder="Current School Name">
+    </div>
+
+    <div class="field-group full-row">
+        <label>Athletic Experience & Achievements</label>
+        <textarea rows="3" name="Athletic Experience & Achievements" placeholder="List your teams, MVPs, or championships..."></textarea>
+    </div>
+
+   <div class="full-row">
+    <div class="video-box" style="background: #121212; padding: 20px; border-radius: 8px;">
+        <div class="video-info">
+            <h3 style="margin:0; color: white;">VIDEO HIGHLIGHTS LINK</h3>
+            <p style="font-size: 11px; color: #ccc; margin-bottom: 10px;">
+                Please upload your video to YouTube, TikTok, or Google Drive and paste the link below.
+            </p>
+            
+            <input type="url" name="video_link" 
+                   placeholder="https://www.youtube.com/watch?v=..." 
+                   style="width: 100%; padding: 12px; border-radius: 5px; border: none;" 
+                   required>
+        </div>
+    </div>
+</div>
+
+<script>
+    const videoInput = document.getElementById('video-input');
+    const fileStatus = document.getElementById('file-status');
+    const progressBar = document.getElementById('progress-bar');
+    const progressContainer = document.getElementById('progress-container');
+
+    videoInput.onchange = function() {
+        if (this.files && this.files[0]) {
+            const file = this.files[0];
+            fileStatus.innerHTML = "Selected: <b>" + file.name + "</b>";
+            
+            // Simulation ng upload progress
+            progressContainer.style.display = "block";
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    fileStatus.innerHTML = "✅ " + file.name + " ready for submission!";
+                } else {
+                    width += 5;
+                    progressBar.style.width = width + "%";
+                }
+            }, 100);
+        }
+    };
+</script>
+
+    <div class="full-row" style="text-align: center; margin-top: 20px;">
+    <button type="submit" id="submitBtn" class="submit-portal" style="cursor: pointer; transition: 0.3s;">
+        SUBMIT APPLICANT PROFILE
+    </button>
+</div>
+
+<script>
+    // Dagdag na script para malaman mo kung napindot na
+    document.getElementById('mainForm').onsubmit = function(e) {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = "SENDING... PLEASE WAIT";
+        btn.style.background = "#ccc";
+        btn.disabled = true;
+        
+        // Dito papasok ang logic para sa pag-save ng data
+        alert("Application Sending! Please wait for the upload to finish.");
+    };
+</script>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>PLAY WITH PASSION, PURPOSE AND PRIDE.</p>
+    </footer>
+
+    <script>
+    // --- MGA FUNCTIONS PARA SA APPLY MODAL ---
+    function openModal() {
+        document.getElementById("applyModal").style.display = "block";
+        document.body.style.overflow = "hidden"; // Para hindi mag-scroll ang background
+    }
+
+    function closeModal() {
+        document.getElementById("applyModal").style.display = "none";
+        document.body.style.overflow = "auto"; // Ibalik ang scroll
+    }
+
+    // --- MGA FUNCTIONS PARA SA ABOUT MODAL ---
+    function openAboutModal() {
+        document.getElementById("aboutModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeAboutModal() {
+        document.getElementById("aboutModal").style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    // --- PARA SA PAGSARA GAMIT ANG CLICK SA LABAS ---
+    window.onclick = function(event) {
+        let applyModal = document.getElementById("applyModal");
+        let aboutModal = document.getElementById("aboutModal");
+
+        if (event.target == applyModal) {
+            closeModal();
+        }
+        if (event.target == aboutModal) {
+            closeAboutModal();
+        }
+    }
+
+    // --- GENDER SELECTION LOGIC ---
+    function selectGender(element, genderValue) {
+        const options = document.querySelectorAll('.gender-opt');
+        options.forEach(opt => opt.classList.remove('active'));
+        element.classList.add('active');
+        document.getElementById('selected-gender').value = genderValue;
+    }
+</script>
+
+</body>
+</html>
